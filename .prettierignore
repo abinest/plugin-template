@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# #region storage
+**/generated/
+# #endregion storage
+pnpm-lock.yaml
+*.md
