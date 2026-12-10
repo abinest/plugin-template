@@ -11,13 +11,13 @@
   "rename": { "README.plugin.md": "README.md" },
   "features": {
     "storage": {
-      "paths": ["prisma", "prisma.config.ts", "src/db.ts"],
+      "paths": ["prisma", "prisma.config.ts", "src/server/db.ts"],
       "dependencies": ["@prisma/adapter-pg", "@prisma/client", "pg"],
       "devDependencies": ["prisma", "prettier-plugin-prisma"],
       "scripts": {
         "db:generate": null,
         "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.spec.json && vue-tsc --noEmit -p tsconfig.ui.json",
-        "test": "node --test --experimental-strip-types \"src/**/*.spec.ts\""
+        "test": "node --test --experimental-strip-types \"test/**/*.spec.ts\""
       }
     },
     "openspec": {

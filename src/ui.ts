@@ -1,9 +1,2 @@
-import { definePanelPlugin } from "@abinest/plugin-sdk-panel";
-
-import PluginTemplateButton from "./PluginTemplateButton.vue";
-
-export default definePanelPlugin({
-  setup(ctx) {
-    ctx.slots.register("room.header.actions", PluginTemplateButton);
-  },
-});
+// Panel entry: `abinest build` bundles this path. The panel plugin lives in `src/panel`.
+export { default } from "./panel/index";

@@ -10,5 +10,5 @@ out/
 .pnpmfile.cjs
 
 # #region storage
-src/generated
+src/server/generated
 # #endregion storage

@@ -11,8 +11,7 @@
     "src"
   ],
   "exclude": [
-    "src/**/*.spec.ts",
     "src/ui.ts",
-    "src/**/*.vue"
+    "src/panel/**"
   ]
 }

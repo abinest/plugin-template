@@ -6,7 +6,7 @@ import {
   // #endregion storage
 } from "@abinest/plugin-sdk-server";
 
-import { type PingResponse } from "./contract.ts";
+import { type PingResponse } from "../shared/contract.ts";
 
 // #region storage
 import type { PrismaClient } from "./generated/prisma/client.js";

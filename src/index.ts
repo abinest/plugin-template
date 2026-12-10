@@ -1,12 +1,13 @@
+// Server entry: `abinest build` bundles this path. The server plugin lives in `src/server`.
 // #region storage
-import { createPluginTemplatePrisma } from "./db.js";
+import { createPluginTemplatePrisma } from "./server/db.js";
 // #endregion storage
-import { createPluginTemplatePlugin } from "./plugin.js";
+import { createPluginTemplatePlugin } from "./server/plugin.js";
 
 // #region storage
-export { createPluginTemplatePrisma } from "./db.js";
+export { createPluginTemplatePrisma } from "./server/db.js";
 // #endregion storage
-export { createPluginTemplatePlugin } from "./plugin.js";
+export { createPluginTemplatePlugin } from "./server/plugin.js";
 
 export default createPluginTemplatePlugin(
   // #region storage

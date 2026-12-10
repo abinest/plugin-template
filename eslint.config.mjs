@@ -4,7 +4,7 @@ import pluginVue from "eslint-plugin-vue";
 import tseslint from "typescript-eslint";
 import vueParser from "vue-eslint-parser";
 
-const PANEL_FILES = ["src/ui.ts", "src/**/*.vue"];
+const PANEL_FILES = ["src/ui.ts", "src/panel/**/*.ts", "src/panel/**/*.vue"];
 
 /** Plugin ESLint config: shared base for the server entry, Vue rules for the panel entry. */
 export default tseslint.config(
@@ -13,10 +13,10 @@ export default tseslint.config(
       "eslint.config.mjs",
       "dist/**",
       // #region storage
-      "src/generated/**",
+      "src/server/generated/**",
       "prisma.config.ts",
       // #endregion storage
-      "src/**/*.spec.ts",
+      "test/**/*.spec.ts",
       "scripts/**",
     ],
   },

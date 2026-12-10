@@ -4,9 +4,9 @@ import { describe, it } from "node:test";
 import { type PluginAppCtx, type PluginCommand, type PluginRoute } from "@abinest/plugin-sdk-server";
 
 // #region storage
-import type { PrismaClient } from "./generated/prisma/client.js";
+import type { PrismaClient } from "../../src/server/generated/prisma/client.js";
 // #endregion storage
-import { createPluginTemplatePlugin } from "./plugin.ts";
+import { createPluginTemplatePlugin } from "../../src/server/plugin.ts";
 
 const noopLog = {
   info() {

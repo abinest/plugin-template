@@ -2,13 +2,42 @@
 
 An abinest plugin. It has:
 
-- a **server entry** (`src/plugin.ts`) with a session-bound `GET /ping` route and a `/plugin-template` slash command that replies in the room as Plugin Template,
-- a **panel entry** (`src/ui.ts`) that adds a button to the room header,
+- a **server entry** (`src/server/plugin.ts`) with a session-bound `GET /ping` route and a `/plugin-template` slash command that replies in the room as Plugin Template,
+- a **panel entry** (`src/panel/index.ts`) that adds a button to the room header,
 <!-- #region storage -->
 - **Prisma storage** in the plugin's own Postgres schema `p_plugin_template`: the command records each call.
 <!-- #endregion storage -->
 
 New to plugins? Start with the [quickstart](https://abinest.github.io/docs/plugins/quickstart). The [manifest reference](https://abinest.github.io/docs/plugins/manifest) describes each `plugin.json` field.
+
+## Project layout
+
+```
+src/
+  index.ts          server entry, bundled by `abinest build`
+  ui.ts             panel entry, bundled by `abinest build`
+  server/           code that runs in the host
+    plugin.ts       plugin definition and lifecycle
+    commands/       slash command handlers
+    routes/         HTTP route handlers
+    services/       business logic shared by commands and routes
+<!-- #region storage -->
+    db.ts           Prisma client factory
+<!-- #endregion storage -->
+  panel/            code that runs in the browser
+    index.ts        panel plugin definition
+    components/     Vue components
+    composables/    reusable Vue composition functions
+  shared/           wire contracts used by both sides
+test/
+  server/           server tests
+  panel/            panel tests
+<!-- #region storage -->
+prisma/             schema and migrations
+<!-- #endregion storage -->
+```
+
+`server/` and `panel/` never import from each other. Anything both need goes in `shared/`. Delete a `.gitkeep` once its folder has a file.
 
 ## Commands
 

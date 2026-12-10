@@ -7,6 +7,7 @@
   },
   "include": [
     "src/ui.ts",
-    "src/**/*.vue"
+    "src/panel/**/*.ts",
+    "src/panel/**/*.vue"
   ]
 }

@@ -4,7 +4,7 @@ import { PuzzleIcon } from "@lucide/vue";
 import { NButton, NIcon, NPopover, NSpin, NText } from "naive-ui";
 import { ref } from "vue";
 
-import { pingResponseSchema } from "./contract";
+import { pingResponseSchema } from "../../shared/contract";
 
 const { api } = usePluginContext();
 
