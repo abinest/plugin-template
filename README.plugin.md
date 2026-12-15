@@ -13,6 +13,10 @@ New to plugins? Start with the [quickstart](https://abinest.github.io/docs/plugi
 ## Project layout
 
 ```
+plugin.json         plugin manifest
+icon.png            plugin icon
+screenshots/        screenshots shown on the plugins page
+CHANGELOG.md        release notes
 src/
   index.ts          server entry, bundled by `abinest build`
   ui.ts             panel entry, bundled by `abinest build`
@@ -38,6 +42,24 @@ prisma/             schema and migrations
 ```
 
 `server/` and `panel/` never import from each other. Anything both need goes in `shared/`. Delete a `.gitkeep` once its folder has a file.
+
+## Listing information
+
+The plugins page describes your plugin with these items. The template ships placeholders, so replace them before the first release:
+
+| Item                        | Replace with                                            | Limit                                    |
+| --------------------------- | ------------------------------------------------------- | ---------------------------------------- |
+| `name` in `plugin.json`     | the name users see                                      | 80 characters                            |
+| `description`               | one sentence on what the plugin does                    | 200 characters                           |
+| `category`                  | the closest category from the list below                | one                                      |
+| `icon.png`                  | your own icon                                           | PNG, 256 KiB                             |
+| `screenshots/`              | screenshots of the plugin, instead of `placeholder.png` | 1 to 8 PNG or WebP files, 2 MiB each     |
+
+Categories: `communication`, `meetings`, `project-management`, `time-tracking`, `productivity`, `knowledge`, `developer-tools`, `devops`, `hr`, `finance`, `customer-support`, `culture`, `other`.
+
+`pnpm run pack` fails if an item is missing or invalid. It cannot tell a placeholder from the real thing. The release notes come from `CHANGELOG.md`, which `pnpm changeset:version` writes.
+
+Keep `engines.core` at `^0.2.0` or later: older hosts reject a manifest with these fields.
 
 ## Commands
 

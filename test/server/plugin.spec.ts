@@ -20,6 +20,10 @@ const noopLog = {
   },
 };
 
+function unused(): never {
+  throw new Error("not used by this plugin");
+}
+
 async function startPlugin() {
   const sends: { roomId: string; body: string }[] = [];
   const routes: PluginRoute[] = [];
@@ -67,6 +71,11 @@ async function startPlugin() {
         return input;
       },
     },
+    users: { get: unused, search: unused },
+    projects: { get: unused, members: unused },
+    rooms: { registerType: unused, get: unused, participants: unused },
+    embeds: { create: unused },
+    realtime: { registerChannel: unused, publish: unused, kick: unused, close: unused },
   };
   await plugin.start(app);
   return {
@@ -98,6 +107,8 @@ describe("plugin-template", () => {
       auth: { user: { userId: "user-1", email: "ada@example.com", role: "USER" } },
       query: {},
       body: {},
+      room: null,
+      embed: null,
     });
     assert.deepEqual(result, { userId: "user-1" });
   });
@@ -106,7 +117,9 @@ describe("plugin-template", () => {
     const { routes } = await startPlugin();
     const ping = routes.find((route) => route.path === "/ping");
     assert.ok(ping);
-    await assert.rejects(async () => ping.handle({ auth: { user: null }, query: {}, body: {} }));
+    await assert.rejects(async () =>
+      ping.handle({ auth: { user: null }, query: {}, body: {}, room: null, embed: null }),
+    );
   });
 
   it("replies to the plugin-template command in the room", async () => {
