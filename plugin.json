@@ -1,9 +1,12 @@
 {
   "id": "plugin-template",
   "version": "0.1.0",
+  "name": "Plugin Template",
+  "description": "Describe what Plugin Template does in one sentence.",
+  "category": "other",
   "engines": {
-    "core": "^0.1.0",
-    "sdk": "^0.1.0"
+    "core": "^0.2.0",
+    "sdk": "^0.2.0"
   },
   "persona": {
     "name": "Plugin Template"
